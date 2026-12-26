@@ -30,14 +30,15 @@ export interface SignvoyEmbedProps extends SignvoyEmbedHandlers {
   allow?: string;
   /**
    * iframe `sandbox` attribute. Defaults to the permissions the signing UI
-   * needs (scripts, same-origin, forms, popups, top-level navigation). Pass
+   * needs (scripts, same-origin, forms, popups, top-level navigation, and
+   * downloads, so the signer can save their signed copy). Pass
    * `null` to omit the attribute entirely.
    */
   sandbox?: string | null;
 }
 
 const DEFAULT_SANDBOX =
-  "allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation";
+  "allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation allow-downloads";
 
 const defaultStyle: CSSProperties = { border: "none", width: "100%", height: "100%" };
 
